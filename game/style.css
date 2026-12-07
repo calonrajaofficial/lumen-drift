@@ -1,0 +1,72 @@
+/* Lumen Drift — the interface fits the fiction: deep-space navy, amber
+   starlight, and one green for things the survey has already found. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #050914; color: #e8ecff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between;
+  align-items: center; padding: 10px 16px; background: linear-gradient(rgba(5,9,20,0.85), rgba(5,9,20,0));
+  font-size: 14px; letter-spacing: 0.08em; }
+.ship-name { font-weight: 700; color: #ffd76a; }
+.top-stats span { margin-left: 18px; background: rgba(10,16,38,0.75); border: 1px solid #2a3a6a;
+  border-radius: 6px; padding: 4px 10px; }
+#left-panel { position: absolute; top: 56px; left: 14px; width: 218px; background: rgba(5,10,24,0.72);
+  border: 1px solid #2a3a6a; border-radius: 10px; padding: 12px; font-size: 13px; }
+.meter { display: grid; grid-template-columns: 38px 1fr 28px; align-items: center; gap: 6px; margin-bottom: 8px; }
+.meter label { color: #9fb2ff; }
+.bar { height: 10px; background: #131c38; border-radius: 5px; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; }
+.fill.fuel { background: #57c8ff; }
+.fill.hull { background: #7dffb0; }
+.fill.hull.low { background: #ff8a7a; }
+.fill.fuel.low { background: #ffb347; }
+.cargo div { display: flex; justify-content: space-between; padding: 2px 0; }
+.cargo b { color: #ffd76a; }
+#scan-readout { margin-top: 10px; padding-top: 8px; border-top: 1px solid #2a3a6a; color: #c9d4ff;
+  font-size: 12px; line-height: 1.45; min-height: 34px; }
+#log-panel { position: absolute; top: 56px; right: 14px; width: 268px; max-height: 46vh; overflow: hidden;
+  background: rgba(5,10,24,0.72); border: 1px solid #2a3a6a; border-radius: 10px; padding: 10px 12px; }
+#log-panel h2 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.14em; color: #ffd76a; }
+#log-list { list-style: none; margin: 0; padding: 0; font-size: 12px; line-height: 1.45; }
+#log-list li { padding: 4px 0; border-top: 1px solid rgba(42,58,106,0.6); color: #c9d4ff; }
+#log-list li.discovery { color: #7dffb0; }
+#log-list li.warning { color: #ff8a7a; }
+#controls { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; pointer-events: auto; }
+#controls button, .big { background: #1b2a55; color: #e8ecff; border: 1px solid #3a4f8a; border-radius: 8px;
+  padding: 9px 14px; font-size: 13px; cursor: pointer; }
+#controls button:hover, .big:hover { background: #27396b; }
+#controls button:disabled { opacity: 0.45; cursor: default; }
+#hint { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 12px;
+  color: #9fb2ff; background: rgba(5,10,24,0.6); padding: 5px 12px; border-radius: 6px; }
+
+.overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(3,6,16,0.72); z-index: 10; }
+.panel { max-width: 620px; width: calc(100% - 40px); background: #0a1026; border: 1px solid #3a4f8a;
+  border-radius: 14px; padding: 28px 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.panel h1 { margin: 0 0 10px; font-size: 42px; letter-spacing: 0.12em; color: #ffd76a; }
+.kicker { margin: 0; letter-spacing: 0.3em; font-size: 12px; color: #57c8ff; }
+.story { line-height: 1.55; color: #c9d4ff; }
+.howto { line-height: 1.6; color: #c9d4ff; padding-left: 18px; }
+.howto b { color: #e8ecff; }
+.big { margin-top: 12px; font-size: 16px; padding: 12px 22px; }
+.best { color: #9fb2ff; font-size: 13px; }
+#station-actions button { display: block; width: 100%; text-align: left; margin: 6px 0;
+  background: #13203f; color: #e8ecff; border: 1px solid #3a4f8a; border-radius: 8px;
+  padding: 10px 12px; font-size: 14px; cursor: pointer; }
+#station-actions button:disabled { opacity: 0.45; cursor: default; }
+#station-actions button span { float: right; color: #ffd76a; }
+#end-stats div { display: flex; justify-content: space-between; padding: 5px 0;
+  border-top: 1px solid rgba(42,58,106,0.6); }
+#end-stats b { color: #ffd76a; }
+@media (max-width: 1400px) {
+  #hint { display: none; }
+}
+@media (max-width: 760px) {
+  #log-panel { display: none; }
+  #left-panel { width: 170px; }
+  #hint { display: none; }
+  .panel h1 { font-size: 30px; }
+}

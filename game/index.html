@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Drift — A Cartographer's Voyage</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Lumen Drift: fly your survey ship through the Lumen Reach, chart beacons, harvest resources and return to the relay station"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="ship-name">SS LUMEN DRIFT</div>
+    <div class="top-stats">
+      <span id="stat-day">Day 1</span>
+      <span id="stat-score">Score 0</span>
+      <span id="stat-beacons">Beacons 0/7</span>
+    </div>
+  </div>
+  <div id="left-panel">
+    <div class="meter"><label>Fuel</label><div class="bar"><div id="fuel-bar" class="fill fuel"></div></div><span id="fuel-text">100</span></div>
+    <div class="meter"><label>Hull</label><div class="bar"><div id="hull-bar" class="fill hull"></div></div><span id="hull-text">100</span></div>
+    <div class="cargo">
+      <div>◆ Crystals <b id="cargo-crystal">0</b></div>
+      <div>❄ Ice <b id="cargo-ice">0</b></div>
+      <div>✦ Relics <b id="cargo-relic">0</b></div>
+      <div>Credits <b id="cargo-credits">40</b></div>
+    </div>
+    <div id="scan-readout">Scan ready — press F near a world.</div>
+  </div>
+  <div id="log-panel">
+    <h2>Captain's Log</h2>
+    <ul id="log-list"></ul>
+  </div>
+  <div id="controls">
+    <button id="btn-scan" type="button">Scan [F]</button>
+    <button id="btn-interact" type="button">Interact [E]</button>
+    <button id="btn-pause" type="button">Pause [P]</button>
+    <button id="btn-mute" type="button">Sound: On [M]</button>
+  </div>
+  <div id="hint">WASD / arrows — thrust &nbsp;·&nbsp; Click the map — autopilot &nbsp;·&nbsp; F — scan &nbsp;·&nbsp; E — harvest / dock</div>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <p class="kicker">A CARTOGRAPHER'S VOYAGE</p>
+    <h1>LUMEN DRIFT</h1>
+    <p class="story">The Lumen Reach has nine worlds and seven lost survey beacons, and no
+    living map of any of them. You are the cartographer. Fly the <b>SS Lumen Drift</b>,
+    chart every beacon, harvest what the worlds offer, and bring the map home to
+    Relay Halcyon before the 12-day window closes.</p>
+    <ul class="howto">
+      <li><b>Thrust</b> — WASD or arrow keys. Your ship drifts: cut the engines and it keeps flying.</li>
+      <li><b>Scan</b> — press F near a world or a beacon to log its discovery.</li>
+      <li><b>Harvest</b> — press E close to a planet to gather crystals, ice or relics.</li>
+      <li><b>Dock</b> — press E at Relay Halcyon to sell cargo, refuel, repair and buy upgrades.</li>
+      <li><b>Click the map</b> — set an autopilot course. Beware asteroids and flare storms.</li>
+    </ul>
+    <button id="btn-start" type="button" class="big">Begin the Survey</button>
+    <p class="best" id="best-line">Best score: 0</p>
+  </div>
+</div>
+
+<div id="pause-screen" class="overlay hidden">
+  <div class="panel">
+    <h1>Paused</h1>
+    <p>The Reach waits. Your fuel, hull and cargo are exactly where you left them.</p>
+    <button id="btn-resume" type="button" class="big">Resume Flight</button>
+  </div>
+</div>
+
+<div id="station-screen" class="overlay hidden">
+  <div class="panel">
+    <h1>Relay Halcyon</h1>
+    <p id="station-info">Docked. The quartermaster is ready.</p>
+    <div id="station-actions"></div>
+    <button id="btn-undock" type="button" class="big">Undock</button>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <div class="panel">
+    <h1 id="end-title">Mission Complete</h1>
+    <p id="end-story"></p>
+    <div id="end-stats"></div>
+    <button id="btn-again" type="button" class="big">Fly Again</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
